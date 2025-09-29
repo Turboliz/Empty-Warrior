@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3 uid="uid://bvq3pd0e70ohh"]
+
+[ext_resource type="Script" uid="uid://b14epnses3k7s" path="res://door.gd" id="1_v6xrn"]
+[ext_resource type="Texture2D" uid="uid://dha4c27h40gaq" path="res://DayDream Door-Opened.png" id="2_0phs7"]
+[ext_resource type="Texture2D" uid="uid://d4fsn5tulodiv" path="res://DayDream Door-Unopened.png" id="3_0phs7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ycdy4"]
+size = Vector2(112, 224)
+
+[node name="Door" type="Area2D"]
+script = ExtResource("1_v6xrn")
+open_texture = ExtResource("2_0phs7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(2, -1)
+shape = SubResource("RectangleShape2D_ycdy4")
+
+[node name="Icon" type="Sprite2D" parent="."]
+position = Vector2(1.49983, -21.5)
+scale = Vector2(8.0625, 8.34375)
+texture = ExtResource("3_0phs7")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

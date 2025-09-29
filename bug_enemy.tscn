@@ -1,0 +1,36 @@
+[gd_scene load_steps=5 format=3 uid="uid://bhwp47m8stl86"]
+
+[ext_resource type="Script" uid="uid://c5wwlklbdsysn" path="res://bug_enemy.gd" id="1_0bw16"]
+[ext_resource type="Texture2D" uid="uid://d3tqm77rk5m8q" path="res://DayFream Bug_enemy.png" id="2_lpd8f"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4c57u"]
+size = Vector2(105, 57)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5vw27"]
+bg_color = Color(0.992157, 0, 0, 1)
+
+[node name="Bug Enemy" type="CharacterBody2D" groups=["Enemy"]]
+script = ExtResource("1_0bw16")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, 1)
+shape = SubResource("RectangleShape2D_4c57u")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(-3, -1)
+scale = Vector2(6.0625, 4.6875)
+texture = ExtResource("2_lpd8f")
+
+[node name="ProgressBar2" type="ProgressBar" parent="."]
+offset_left = -64.0
+offset_top = -75.0
+offset_right = 65.0
+offset_bottom = -48.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 0, 0, 1)
+theme_override_styles/fill = SubResource("StyleBoxFlat_5vw27")
+max_value = 2.0
+value = 2.0
+rounded = true
+show_percentage = false
+metadata/_edit_use_anchors_ = true

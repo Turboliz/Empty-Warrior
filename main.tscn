@@ -1,0 +1,83 @@
+[gd_scene load_steps=10 format=3 uid="uid://bbo5knjg2ptli"]
+
+[ext_resource type="PackedScene" uid="uid://d44xg33cwk22" path="res://player.tscn" id="1_272bh"]
+[ext_resource type="PackedScene" uid="uid://s1kkvhxxoida" path="res://tile_map_layer.tscn" id="2_7mycd"]
+[ext_resource type="PackedScene" uid="uid://wgkuyrysjnoe" path="res://gremlin_enemy.tscn" id="7_5vw27"]
+[ext_resource type="PackedScene" uid="uid://d1wol4xnj7bxa" path="res://doggo.tscn" id="7_272bh"]
+[ext_resource type="PackedScene" uid="uid://bvq3pd0e70ohh" path="res://door.tscn" id="8_5vw27"]
+[ext_resource type="Script" uid="uid://cb48w1dhaxg5" path="res://area_2d.gd" id="8_kek77"]
+[ext_resource type="PackedScene" uid="uid://bhwp47m8stl86" path="res://bug_enemy.tscn" id="9_efxa6"]
+[ext_resource type="Texture2D" uid="uid://dlpxp88hmdbg6" path="res://DayDream BackGround.png" id="9_kek77"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4c57u"]
+size = Vector2(443, 375)
+
+[node name="Node" type="Node"]
+
+[node name="Player" parent="." instance=ExtResource("1_272bh")]
+position = Vector2(-2199, -73)
+
+[node name="TileMapLayer" parent="." instance=ExtResource("2_7mycd")]
+position = Vector2(44, -2)
+
+[node name="Bug Enemy" parent="." instance=ExtResource("9_efxa6")]
+position = Vector2(335, 307)
+
+[node name="Bug Enemy2" parent="." instance=ExtResource("9_efxa6")]
+position = Vector2(508, 241)
+
+[node name="Gremlin Enemy" parent="." instance=ExtResource("7_5vw27")]
+position = Vector2(-1487, 191)
+
+[node name="Door" parent="." instance=ExtResource("8_5vw27")]
+position = Vector2(2536, -114)
+next_scene = "uid://dliedgt3yllj8"
+
+[node name="Label" type="Label" parent="."]
+anchors_preset = -1
+anchor_left = -1.77
+anchor_top = -0.631
+anchor_bottom = -0.477
+offset_left = -963.96
+offset_top = 129.888
+offset_right = -961.048
+offset_bottom = 105.096
+text = "Kill all Enemies to 
+Open the Door!
+Arrow keys to move,
+x to attack!"
+horizontal_alignment = 1
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = -100
+offset = Vector2(-15000, -12000)
+scale = Vector2(25, 25)
+transform = Transform2D(25, 0, 0, 25, -15000, -12000)
+follow_viewport_enabled = true
+follow_viewport_scale = 0.1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("9_kek77")
+expand_mode = 5
+stretch_mode = 5
+
+[node name="Doggo" parent="." instance=ExtResource("7_272bh")]
+position = Vector2(-1930, 180)
+
+[node name="Tame" type="Area2D" parent="."]
+position = Vector2(-1992, 10)
+script = ExtResource("8_kek77")
+
+[node name="Label" type="Label" parent="Tame"]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "press Up to tame dog"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Tame"]
+position = Vector2(59.5, 18.5)
+shape = SubResource("RectangleShape2D_4c57u")
